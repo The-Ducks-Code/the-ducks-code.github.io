@@ -1,13 +1,14 @@
 const headers = {
     'User-Agent': 'theduck99RecordCollection/1.0 +https://the-duck.co/collections/records',
-    'Content-Type': 'application/json' 
+    'Content-Type': 'application/json',
+    'Authorization': 'Discogs key=UnGWWnpQxJXKafzUaKPx, secret=ZPpdUKrKTrueMPSMRYIHkaSWPZiqoQKd'
 };
 const recordElement = document.getElementById('records');
 
 let records = [];
 
 async function fetchRecords(type) {
-    const url = `https://api.discogs.com/users/the-duck-99/collection/folders/0/releases?per_page=500`;
+    const url = `https://api.discogs.com/users/the-duck-99/collection/folders/0/releases?sort=rating&sort_order=desc&per_page=500`;
 
     const fetchOptions = {
         method: 'GET',
